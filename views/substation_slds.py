@@ -117,23 +117,58 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
             index=sub_names.index(current_sub) if current_sub in sub_names else 0,
         )
     with zoom_col:
-        render_scale = st.slider("SLD Render Quality", min_value=1.0, max_value=3.0, value=2.0, step=0.5)
+        render_scale = st.slider("SLD Render Quality", min_value=1.0, max_value=3.0, value=2.5, step=0.5)
 
     st.session_state.selected_sld_substation = selected_sub
 
     info = SUBSTATION_SLDS[selected_sub]
     sld_path = Path(info["file"])
 
-    col1, col2 = st.columns(2)
+    col1, col2, col3 = st.columns([1.5, 1.5, 1])
     col1.metric("Substation", selected_sub)
     col2.metric("Coordinates", str(info["coordinates"]))
 
-    if sld_path.exists():
+    with col3:
+        if sld_path.exists():
+            st.download_button(
+                label=f"Download {sld_path.name}",
+                data=sld_path.read_bytes(),
+                file_name=sld_path.name,
+                mime="application/pdf",
+                width="stretch",
+            )
+
+    if not sld_path.exists():
+        st.warning(f"SLD PDF not found at `{sld_path}`.")
+        return
+
+    tab_inspector, tab_full_view = st.tabs(["SLD Inspector", "Full-Tab View"])
+
+    with tab_inspector:
+        crop_region = st.selectbox(
+            "View Region",
+            options=[
+                "Full Sheet",
+                "Top Half (HT / Transformers)",
+                "Bottom Half (LT / Feeders)",
+                "Right Side (Legend & Title)",
+            ],
+        )
         sld_image = _render_pdf_page(str(sld_path), page_index=0, scale=render_scale)
+        w, h = sld_image.size
+        boxes = {
+            "Full Sheet": (0, 0, w, h),
+            "Top Half (HT / Transformers)": (0, 0, int(w * 0.8), int(h * 0.55)),
+            "Bottom Half (LT / Feeders)": (0, int(h * 0.45), int(w * 0.85), h),
+            "Right Side (Legend & Title)": (int(w * 0.72), 0, w, h),
+        }
+        cropped = sld_image.crop(boxes[crop_region])
         st.image(
-            sld_image,
-            caption=f"{selected_sub} Single-Line Diagram ({info['voltage']})",
+            cropped,
+            caption=f"{selected_sub} — {crop_region} ({info['voltage']})",
             width="stretch",
         )
-    else:
-        st.warning(f"SLD PDF not found at `{sld_path}`.")
+
+    with tab_full_view:
+        st.caption(f"Full-width view of `{sld_path.name}` — use **Download {sld_path.name}** above to open in your browser or PDF reader for native zoom and search.")
+        st.pdf(str(sld_path), height=900)
