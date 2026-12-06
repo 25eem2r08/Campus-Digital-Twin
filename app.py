@@ -23,7 +23,7 @@ forecasting_page = st.Page(
 )
 
 campus_map_page = st.Page(
-    lambda: render_campus_kml_map(),
+    render_campus_kml_map,
     title="Campus GIS Map",
     icon="🗺️",
     url_path="campus-map"
