@@ -1,14 +1,12 @@
 from pathlib import Path
 from PIL import Image
-import pypdfium2 as pdfium
 import streamlit as st
 from streamlit_image_coordinates import streamlit_image_coordinates
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PDS_PATH = REPO_ROOT / "PDS.pdf"
-SLD_DIR = REPO_ROOT / "assets" / "slds"
+DEFAULT_PDS_PATH = REPO_ROOT / "PDS.jpg"
 
-# Normalized (x_min, y_min, x_max, y_max) boxes on PDS.pdf page 1 (0.0 to 1.0)
+# Normalized (x_min, y_min, x_max, y_max) boxes on PDS.jpg (0.0 to 1.0)
 SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
     "Substation 6": (0.005, 0.145, 0.235, 0.495),
     "Substation 5": (0.245, 0.235, 0.455, 0.475),
@@ -20,32 +18,32 @@ SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
 
 SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
     "Substation 1": {
-        "file": SLD_DIR / "substation_1.png",
+        "file": REPO_ROOT / "SS1.jpg",
         "coordinates": "17.981085° N, 79.531361° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 2": {
-        "file": SLD_DIR / "substation_2.png",
+        "file": REPO_ROOT / "SS2.jpg",
         "coordinates": "17.984763° N, 79.532047° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 3": {
-        "file": SLD_DIR / "substation_3.png",
+        "file": REPO_ROOT / "SS3.jpg",
         "coordinates": "17.987114° N, 79.533459° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 4": {
-        "file": SLD_DIR / "substation_4.png",
+        "file": REPO_ROOT / "SS4.jpg",
         "coordinates": "17.984553° N, 79.535008° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 5": {
-        "file": SLD_DIR / "substation_5.png",
+        "file": REPO_ROOT / "SS5.jpg",
         "coordinates": "17.987329° N, 79.533425° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 6": {
-        "file": SLD_DIR / "substation_6.png",
+        "file": REPO_ROOT / "SS6.jpg",
         "coordinates": "17.987919° N, 79.531577° E",
         "voltage": "11 / 0.433 kV",
     },
@@ -53,24 +51,7 @@ SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
 
 
 @st.cache_data
-def _render_pdf_page(pdf_path_str: str, page_index: int = 0, scale: float = 1.5) -> Image.Image:
-    pdf = pdfium.PdfDocument(pdf_path_str)
-    try:
-        page = pdf[page_index]
-        try:
-            bitmap = page.render(scale=scale)
-            try:
-                return bitmap.to_pil().copy()
-            finally:
-                bitmap.close()
-        finally:
-            page.close()
-    finally:
-        pdf.close()
-
-
-@st.cache_data
-def _load_sld_image(image_path_str: str) -> Image.Image:
+def _load_image(image_path_str: str) -> Image.Image:
     with Image.open(image_path_str) as img:
         return img.convert("RGB").copy()
 
@@ -85,15 +66,15 @@ def _match_substation(nx: float, ny: float) -> str | None:
 def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
     st.header("Power Distribution System & Substation SLDs")
 
-    pdf_file = Path(pds_path)
-    if not pdf_file.exists():
-        st.error(f"PDS file not found at: {pdf_file}")
+    pds_file = Path(pds_path)
+    if not pds_file.exists():
+        st.error(f"PDS image not found at: {pds_file}")
         return
 
     if "selected_sld_substation" not in st.session_state:
         st.session_state.selected_sld_substation = "Substation 1"
 
-    bg_image = _render_pdf_page(str(pdf_file), page_index=0, scale=1.5)
+    bg_image = _load_image(str(pds_file))
 
     st.caption("Click any substation block on the NITW Power Distribution System diagram to open its SLD.")
     click_data = streamlit_image_coordinates(
@@ -136,7 +117,7 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
                 label=f"Download {sld_path.name}",
                 data=sld_path.read_bytes(),
                 file_name=sld_path.name,
-                mime="application/octet-stream",
+                mime="image/jpeg",
                 width="stretch",
             )
 
@@ -144,7 +125,7 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
         st.warning(f"SLD image not found at `{sld_path}`.")
         return
 
-    sld_image = _load_sld_image(str(sld_path))
+    sld_image = _load_image(str(sld_path))
     tab_inspector, tab_full_view = st.tabs(["SLD Inspector", "Full-Tab View"])
 
     with tab_inspector:
