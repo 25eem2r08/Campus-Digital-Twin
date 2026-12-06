@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="15nTLnQ_T4496YKB_q25b-bCoKuddEj37">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>Digital Twin of NITW Campus</name>
+	<visibility>0</visibility>
+	<gx:CascadingStyle kml:id="__managed_style_1200E5E793437F152F6B_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff007cf5</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_1200E5E793437F152F6B">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1200E5E793437F152F6B_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_1200E5E793437F152F6B_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_003FE8D79C437F152F6C_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_003FE8D79C437F152F6C_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=388e3c&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1200E5E793437F152F6B_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff007cf5</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_13B9064F71437F152F6C_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff000000</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0FB0E408DE437F152F69_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0FB0E408DE437F152F69">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0FB0E408DE437F152F69_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0FB0E408DE437F152F69_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0FB0E408DE437F152F69_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_13B9064F71437F152F6C_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff000000</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_04E2351B00437F19F22E_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_04E2351B00437F19F22E">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_04E2351B00437F19F22E_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_04E2351B00437F19F22E_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0AFAF99BD6437F152F6B_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_08306AF271437F152F68_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_244CFF2AD4437F152F6C_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff000000</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0AFAF99BD6437F152F6B">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0AFAF99BD6437F152F6B_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0AFAF99BD6437F152F6B_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_08306AF271437F152F68">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_08306AF271437F152F68_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_08306AF271437F152F68_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_08306AF271437F152F68_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_003FE8D79C437F152F6C">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_003FE8D79C437F152F6C_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_003FE8D79C437F152F6C_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_04E2351B00437F19F22E_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0AFAF99BD6437F152F6B_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_13B9064F71437F152F6C">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_13B9064F71437F152F6C_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_13B9064F71437F152F6C_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_244CFF2AD4437F152F6C_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff000000</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_244CFF2AD4437F152F6C">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_244CFF2AD4437F152F6C_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_244CFF2AD4437F152F6C_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0EC57DC87E43717B0E50">
+		<name>NITW Boundaries</name>
+		<LookAt>
+			<longitude>79.53468055403664</longitude>
+			<latitude>17.98168234013529</latitude>
+			<altitude>308.0634550761378</altitude>
+			<heading>59.08994457327689</heading>
+			<tilt>55.5503525312669</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2474.52153653634</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_244CFF2AD4437F152F6C</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						79.53686138935673,17.98425354880179,0 79.53524718822673,17.98450658985803,0 79.53562584554278,17.98595068019721,0 79.5350588914752,17.9866204715617,0 79.53417931854349,17.98764318055399,0 79.53296067277596,17.98747224356,0 79.53255921632365,17.98872353370467,0 79.53184956115005,17.98839207518701,0 79.53163292012655,17.98882164583473,0 79.53009850856591,17.98819301373278,0 79.52880360728464,17.98758526732297,0 79.52658875737809,17.98659535177523,0 79.52734390338495,17.98561803365237,0 79.52609578629594,17.98518145068125,0 79.52592670730347,17.98496671303289,0 79.52762771128357,17.98385629469883,0 79.52811716853006,17.9839068437099,0 79.52850138337763,17.98359397767291,0 79.52939146321235,17.98296132825414,0 79.52875279389514,17.98073127217187,0 79.52848100834116,17.98025429739696,0 79.5280507480057,17.97976531899967,0 79.53034055140313,17.97879588937207,0 79.53207760514076,17.97825204448243,0 79.53312296563813,17.97798636912015,0 79.53330651321964,17.97931482791078,0 79.5334428072716,17.9792883536608,0 79.53353112396994,17.97967851707527,0 79.53378079480753,17.97970922806931,0 79.53387437568105,17.97986232233852,0 79.53473178808028,17.97965676407499,0 79.53533283828125,17.98142965587315,0 79.53606130651562,17.98127455630754,0 79.53633509360813,17.98298231713859,0 79.53760338958571,17.98282814185062,0 79.53765522958562,17.98314085456871,0 79.53686138935673,17.98425354880179,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="07F0F15D5E4371849728">
+		<name>NITW north campus</name>
+		<LookAt>
+			<longitude>79.53024883637026</longitude>
+			<latitude>17.98851554520942</latitude>
+			<altitude>308.299308375008</altitude>
+			<heading>122.4685971839677</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>459.2529133557401</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_13B9064F71437F152F6C</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						79.53125712532146,17.98899526201237,0 79.53082483424923,17.98972225009278,0 79.5307318214399,17.99002613668216,0 79.52989552246318,17.99020519025694,0 79.52891092691269,17.99027190976128,0 79.52864735455979,17.99030531341029,0 79.52828427328004,17.98914933131817,0 79.52819628892345,17.98878907767347,0 79.52673109679591,17.98916334643361,0 79.52617531908413,17.98928060306641,0 79.52514854694569,17.98948734703431,0 79.52494997878465,17.98791480063839,0 79.52548149679808,17.98795838015471,0 79.52583838197398,17.98688919869985,0 79.52660924565878,17.98683284034473,0 79.52840914440684,17.98764132641305,0 79.52982512366326,17.98829088662164,0 79.53125712532146,17.98899526201237,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="05E028215E43718597BB">
+		<name>NITW Outreach centre</name>
+		<LookAt>
+			<longitude>79.53146092258839</longitude>
+			<latitude>17.98940062736233</latitude>
+			<altitude>311.8520326122766</altitude>
+			<heading>122.4690563187358</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>466.229138987037</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_13B9064F71437F152F6C</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						79.53132444422866,17.98902271010084,0 79.53257931663546,17.98956400736228,0 79.53082612976064,17.98998990421335,0 79.53132444422866,17.98902271010084,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0B85FE4AA5437199B667">
+		<name>Substation 1</name>
+		<LookAt>
+			<longitude>79.53146863270308</longitude>
+			<latitude>17.98121325808722</latitude>
+			<altitude>317.7412554997227</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>206.7865317631732</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.53136087525606,17.98108457060566,316.8111389268835</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0991F8CB024371985E27">
+		<name>Substation 2</name>
+		<LookAt>
+			<longitude>79.53213414467797</longitude>
+			<latitude>17.98482398489975</latitude>
+			<altitude>308.715037475673</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>298.0220921997898</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.53204719367436,17.98476302764147,309.3114205804608</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0662E7751C43719716D3">
+		<name>Substation 3</name>
+		<LookAt>
+			<longitude>79.53303351207653</longitude>
+			<latitude>17.98727662461794</latitude>
+			<altitude>304.3666962265519</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>356.6154805780752</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.5334591313454,17.98711430599848,304.2834689501153</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0DAB5D5B72437197E7B1">
+		<name>Substation 4</name>
+		<LookAt>
+			<longitude>79.53474193792513</longitude>
+			<latitude>17.98445406215657</latitude>
+			<altitude>305.0332660973245</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>341.9925477212019</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.53500770364471,17.98455338748618,305.0332797189739</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0934D739AD437196AD7C">
+		<name>Substation 5</name>
+		<LookAt>
+			<longitude>79.53286910078606</longitude>
+			<latitude>17.98732940197762</latitude>
+			<altitude>304.7722443856231</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>356.2099421220773</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_08306AF271437F152F68</styleUrl>
+		<Point>
+			<coordinates>79.53342530013659,17.98732940121517,304.9319770414097</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E76C60ECB43719765FC">
+		<name>Substation 6</name>
+		<LookAt>
+			<longitude>79.53190004167591</longitude>
+			<latitude>17.98786839905893</latitude>
+			<altitude>307.1883668038355</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>353.7938164544176</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.53157669727673,17.98791857710148,308.0792780811587</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07B4B839A04371AF4C80">
+		<name>TGNPDCL 33/11KV Substation</name>
+		<LookAt>
+			<longitude>79.53247250424222</longitude>
+			<latitude>17.98815036785987</latitude>
+			<altitude>307.2593531588029</altitude>
+			<heading>-4.155844935398081</heading>
+			<tilt>8.908250374083055</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>544.8972951436008</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AFAF99BD6437F152F6B</styleUrl>
+		<Point>
+			<coordinates>79.5320903933945,17.98871319008581,308.7613226804191</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="024746EB0B4371B35D8F">
+		<name>11KV Line feeder 1</name>
+		<LookAt>
+			<longitude>79.53214707172127</longitude>
+			<latitude>17.98827107329767</latitude>
+			<altitude>307.5335127865714</altitude>
+			<heading>-4.15584492622165</heading>
+			<tilt>8.9082499876538</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>544.6197665688669</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_04E2351B00437F19F22E</styleUrl>
+		<LineString>
+			<coordinates>
+				79.53205994195514,17.98862143355267,0 79.5311790804528,17.98830397357521,0 79.53156865866218,17.98816367271746,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="02094B19274371B64C06">
+		<name>11KV Line Feeder 2</name>
+		<LookAt>
+			<longitude>79.53175781994535</longitude>
+			<latitude>17.98112946714686</latitude>
+			<altitude>318.3270193256225</altitude>
+			<heading>-4.155840731608487</heading>
+			<tilt>8.908071952000178</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>416.7617449358659</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0FB0E408DE437F152F69</styleUrl>
+		<LineString>
+			<coordinates>
+				79.53210582188812,17.9886328525193,0 79.53219553791321,17.98755148437218,0 79.53281263256127,17.98755808412593,0 79.53307961178504,17.98711621064675,0 79.5333467248164,17.9843274948578,0 79.53359753230335,17.98240200901962,0 79.53221934663344,17.98238470328502,0 79.53220918350317,17.98162961349619,0 79.53223309686959,17.98117066539096,0 79.5313505715652,17.98114025225756,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0EC33D94ED4371BAABB7">
+		<name>2 pole structure</name>
+		<LookAt>
+			<longitude>79.53297796036429</longitude>
+			<latitude>17.98734577584806</latitude>
+			<altitude>304.7242259621472</altitude>
+			<heading>-4.155840851625491</heading>
+			<tilt>8.908076833738036</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>420.2677276806209</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.53300175838876,17.98718410846855,303.9418294634379</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0ED8A6F2124371BAFA09">
+		<name>2 pole structure</name>
+		<LookAt>
+			<longitude>79.53200233211287</longitude>
+			<latitude>17.98836856759043</latitude>
+			<altitude>308.1149227490954</altitude>
+			<heading>-4.155838090116848</heading>
+			<tilt>8.907959441602607</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>335.9609483294116</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.5321262633048,17.98842754144497,308.2386220920054</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0EA03BAA994371BB353B">
+		<name>2 pole structure</name>
+		<LookAt>
+			<longitude>79.53160139319067</longitude>
+			<latitude>17.98833687439687</latitude>
+			<altitude>308.329298505148</altitude>
+			<heading>-4.155838083091442</heading>
+			<tilt>8.907959139449638</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>335.7439596442055</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.53158030481173,17.98815965263983,308.2024732221598</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F54C2F6734371BBE641">
+		<name>11 kv underground cable</name>
+		<LookAt>
+			<longitude>79.53356912972266</longitude>
+			<latitude>17.98451969570863</latitude>
+			<altitude>307.1237992617795</altitude>
+			<heading>-4.155841836797984</heading>
+			<tilt>8.908118824942214</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>450.4246584700013</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1200E5E793437F152F6B</styleUrl>
+		<LineString>
+			<coordinates>
+				79.53335484731434,17.98437419105181,0 79.53498900640471,17.98452293738322,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="010AB633664371BD0DB8">
+		<name>11kv line underground cable</name>
+		<LookAt>
+			<longitude>79.53199244639733</longitude>
+			<latitude>17.98450516131255</latitude>
+			<altitude>311.4551361768562</altitude>
+			<heading>-4.155845522456604</heading>
+			<tilt>8.908275495959282</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>562.9409171795851</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1200E5E793437F152F6B</styleUrl>
+		<LineString>
+			<coordinates>
+				79.5333576188615,17.98430950530827,0 79.53227431173097,17.98419012126757,0 79.53205526829836,17.98475906369623,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00E6FA704D4371BDDE46">
+		<name>11 kv line underground cable</name>
+		<LookAt>
+			<longitude>79.53278043656466</longitude>
+			<latitude>17.98750269381764</latitude>
+			<altitude>306.0203809647916</altitude>
+			<heading>-4.155838763803433</heading>
+			<tilt>8.907988095554854</tilt>
+			<gx:fovy>30.00000037434964</gx:fovy>
+			<range>356.5394348745758</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1200E5E793437F152F6B</styleUrl>
+		<LineString>
+			<coordinates>
+				79.53300833738363,17.98718948277827,0 79.53341357311231,17.98713467085589,0 79.53339256876225,17.98730282475375,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0ABBA45811437BA4366C">
+		<name>4 pole structure</name>
+		<LookAt>
+			<longitude>79.53335654071736</longitude>
+			<latitude>17.98437991458726</latitude>
+			<altitude>307.556837732879</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000053822166</gx:fovy>
+			<range>83.70014045436619</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.5333587364233,17.98430452329598,307.2738881420182</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="09D1ED0711437BA47FEE">
+		<name>4 pole structure</name>
+		<LookAt>
+			<longitude>79.53335654071736</longitude>
+			<latitude>17.98437991458726</latitude>
+			<altitude>307.556837732879</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000053822166</gx:fovy>
+			<range>83.70014045436619</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.53335347645236,17.98437179539061,307.5376534638482</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="023E8E742F437BA68ACF">
+		<name>2 pole structure</name>
+		<LookAt>
+			<longitude>79.53227100344077</longitude>
+			<latitude>17.98237089937271</latitude>
+			<altitude>311.3997982847612</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00000053822166</gx:fovy>
+			<range>129.1193813565587</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_003FE8D79C437F152F6C</styleUrl>
+		<Point>
+			<coordinates>79.53221909371629,17.98238789172472,311.5886032213431</coordinates>
+		</Point>
+	</Placemark>
+</Document>
+</kml>
