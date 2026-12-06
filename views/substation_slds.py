@@ -54,9 +54,18 @@ SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
 @st.cache_data
 def _render_pdf_page(pdf_path_str: str, page_index: int = 0, scale: float = 1.5) -> Image.Image:
     pdf = pdfium.PdfDocument(pdf_path_str)
-    page = pdf[page_index]
-    bitmap = page.render(scale=scale)
-    return bitmap.to_pil()
+    try:
+        page = pdf[page_index]
+        try:
+            bitmap = page.render(scale=scale)
+            try:
+                return bitmap.to_pil().copy()
+            finally:
+                bitmap.close()
+        finally:
+            page.close()
+    finally:
+        pdf.close()
 
 
 def _match_substation(nx: float, ny: float) -> str | None:
@@ -83,7 +92,6 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
     click_data = streamlit_image_coordinates(
         bg_image,
         key="pds_diagram_click",
-        use_container_width=True,
     )
 
     if click_data and click_data.get("width") and click_data.get("height"):
@@ -125,7 +133,7 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
         st.image(
             sld_image,
             caption=f"{selected_sub} Single-Line Diagram ({info['voltage']})",
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.warning(f"SLD PDF not found at `{sld_path}`.")
