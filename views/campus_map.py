@@ -18,13 +18,18 @@ def _parse_lat_lon(coord_text: str) -> list[tuple[float, float]]:
     return coords
 
 
-def render_campus_kml_map(kml_path: str | Path = DEFAULT_KML_PATH, height: int = 600) -> None:
+def render_campus_kml_map(kml_path: str | Path = DEFAULT_KML_PATH, height: int = 650) -> None:
     path = Path(kml_path)
     if not path.exists():
         st.error(f"KML file not found at: {path}")
         return
 
+    st.header("NITW Campus Digital Twin GIS Map")
+
     m = folium.Map(location=[17.9845, 79.5320], zoom_start=16, tiles=None)
+
+    # OpenStreetMap added first; Satellite (Clean) added second so it is active by default
+    folium.TileLayer("OpenStreetMap", name="Street Map", overlay=False, control=True).add_to(m)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         attr="Esri",
@@ -32,7 +37,6 @@ def render_campus_kml_map(kml_path: str | Path = DEFAULT_KML_PATH, height: int =
         overlay=False,
         control=True,
     ).add_to(m)
-    folium.TileLayer("OpenStreetMap", name="Street Map", overlay=False, control=True).add_to(m)
 
     fg_zones = folium.FeatureGroup(name="Campus Boundaries & Zones")
     fg_lines = folium.FeatureGroup(name="11kV Feeders & Underground Cables")
@@ -75,9 +79,13 @@ def render_campus_kml_map(kml_path: str | Path = DEFAULT_KML_PATH, height: int =
                     is_33_11 = "33/11" in name.lower()
                     folium.Marker(
                         location=[lat, lon],
-                        tooltip=name,
+                        tooltip=folium.Tooltip(name, permanent=True),
                         popup=f"<b>{name}</b><br>Lat: {lat:.6f}, Lon: {lon:.6f}",
-                        icon=folium.Icon(color="red" if is_33_11 else "blue", icon="bolt", prefix="fa"),
+                        icon=folium.Icon(
+                            color="red" if is_33_11 else "blue",
+                            icon="bolt",
+                            prefix="fa",
+                        ),
                     ).add_to(fg_subs)
                 else:
                     folium.CircleMarker(
