@@ -6,6 +6,7 @@ from streamlit_image_coordinates import streamlit_image_coordinates
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PDS_PATH = REPO_ROOT / "PDS.pdf"
+SLD_DIR = REPO_ROOT / "assets" / "slds"
 
 # Normalized (x_min, y_min, x_max, y_max) boxes on PDS.pdf page 1 (0.0 to 1.0)
 SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
@@ -19,32 +20,32 @@ SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
 
 SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
     "Substation 1": {
-        "file": REPO_ROOT / "SS1.pdf",
+        "file": SLD_DIR / "substation_1.png",
         "coordinates": "17.981085° N, 79.531361° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 2": {
-        "file": REPO_ROOT / "SS2.pdf",
+        "file": SLD_DIR / "substation_2.png",
         "coordinates": "17.984763° N, 79.532047° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 3": {
-        "file": REPO_ROOT / "SS3.pdf",
+        "file": SLD_DIR / "substation_3.png",
         "coordinates": "17.987114° N, 79.533459° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 4": {
-        "file": REPO_ROOT / "SS4.pdf",
+        "file": SLD_DIR / "substation_4.png",
         "coordinates": "17.984553° N, 79.535008° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 5": {
-        "file": REPO_ROOT / "SS5.pdf",
+        "file": SLD_DIR / "substation_5.png",
         "coordinates": "17.987329° N, 79.533425° E",
         "voltage": "11 / 0.433 kV",
     },
     "Substation 6": {
-        "file": REPO_ROOT / "SS6.pdf",
+        "file": SLD_DIR / "substation_6.png",
         "coordinates": "17.987919° N, 79.531577° E",
         "voltage": "11 / 0.433 kV",
     },
@@ -66,6 +67,12 @@ def _render_pdf_page(pdf_path_str: str, page_index: int = 0, scale: float = 1.5)
             page.close()
     finally:
         pdf.close()
+
+
+@st.cache_data
+def _load_sld_image(image_path_str: str) -> Image.Image:
+    with Image.open(image_path_str) as img:
+        return img.convert("RGB").copy()
 
 
 def _match_substation(nx: float, ny: float) -> str | None:
@@ -109,16 +116,11 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
     sub_names = list(SUBSTATION_SLDS.keys())
     current_sub = st.session_state.selected_sld_substation
 
-    ctrl_col, zoom_col = st.columns([2, 1])
-    with ctrl_col:
-        selected_sub = st.selectbox(
-            "Active Substation SLD",
-            options=sub_names,
-            index=sub_names.index(current_sub) if current_sub in sub_names else 0,
-        )
-    with zoom_col:
-        render_scale = st.slider("SLD Render Quality", min_value=1.0, max_value=3.0, value=2.5, step=0.5)
-
+    selected_sub = st.selectbox(
+        "Active Substation SLD",
+        options=sub_names,
+        index=sub_names.index(current_sub) if current_sub in sub_names else 0,
+    )
     st.session_state.selected_sld_substation = selected_sub
 
     info = SUBSTATION_SLDS[selected_sub]
@@ -134,14 +136,15 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
                 label=f"Download {sld_path.name}",
                 data=sld_path.read_bytes(),
                 file_name=sld_path.name,
-                mime="application/pdf",
+                mime="application/octet-stream",
                 width="stretch",
             )
 
     if not sld_path.exists():
-        st.warning(f"SLD PDF not found at `{sld_path}`.")
+        st.warning(f"SLD image not found at `{sld_path}`.")
         return
 
+    sld_image = _load_sld_image(str(sld_path))
     tab_inspector, tab_full_view = st.tabs(["SLD Inspector", "Full-Tab View"])
 
     with tab_inspector:
@@ -154,7 +157,6 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
                 "Right Side (Legend & Title)",
             ],
         )
-        sld_image = _render_pdf_page(str(sld_path), page_index=0, scale=render_scale)
         w, h = sld_image.size
         boxes = {
             "Full Sheet": (0, 0, w, h),
@@ -170,13 +172,8 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
         )
 
     with tab_full_view:
-        st.caption(
-            f"Full-width high-resolution view of `{sld_path.name}` — use **Download {sld_path.name}** above "
-            "to open the raw PDF in your browser or PDF reader for native zoom and text search."
-        )
-        full_sld_image = _render_pdf_page(str(sld_path), page_index=0, scale=3.0)
         st.image(
-            full_sld_image,
-            caption=f"{selected_sub} — Full Sheet ({info['voltage']})",
+            sld_image,
+            caption=f"{selected_sub} — Full High-Resolution Sheet ({info['voltage']})",
             width="stretch",
         )
