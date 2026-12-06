@@ -170,5 +170,13 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
         )
 
     with tab_full_view:
-        st.caption(f"Full-width view of `{sld_path.name}` — use **Download {sld_path.name}** above to open in your browser or PDF reader for native zoom and search.")
-        st.pdf(str(sld_path), height=900)
+        st.caption(
+            f"Full-width high-resolution view of `{sld_path.name}` — use **Download {sld_path.name}** above "
+            "to open the raw PDF in your browser or PDF reader for native zoom and text search."
+        )
+        full_sld_image = _render_pdf_page(str(sld_path), page_index=0, scale=3.0)
+        st.image(
+            full_sld_image,
+            caption=f"{selected_sub} — Full Sheet ({info['voltage']})",
+            width="stretch",
+        )
