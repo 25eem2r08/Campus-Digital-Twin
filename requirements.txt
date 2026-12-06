@@ -7,3 +7,5 @@ prophet
 requests
 folium
 streamlit-folium
+pypdfium2
+streamlit-image-coordinates
