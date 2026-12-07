@@ -51,10 +51,13 @@ SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
 
 
 @st.cache_data
-def _load_resized_image(image_path_str: str, max_dim: int = 1800) -> Image.Image:
+def _load_resized_image(image_path_str: str, max_width: int = 900) -> Image.Image:
     with Image.open(image_path_str) as img:
         rgb = img.convert("RGB")
-        rgb.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        w, h = rgb.size
+        if w > max_width:
+            new_h = int(h * (max_width / w))
+            rgb = rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
         return rgb.copy()
 
 
@@ -76,7 +79,8 @@ def render_substation_slds(diagram_path: str | Path = DEFAULT_BLOCK_DIAGRAM_PATH
     if "selected_sld_substation" not in st.session_state:
         st.session_state.selected_sld_substation = "Substation 1"
 
-    bg_image = _load_resized_image(str(diagram_file), max_dim=1800)
+    # Resize to 900px width so the entire block diagram fits on screen without horizontal scroll
+    bg_image = _load_resized_image(str(diagram_file), max_width=900)
 
     st.caption("Click any substation block on the TGNPDCL 11KV distribution diagram to display its SLD.")
     click_data = streamlit_image_coordinates(
