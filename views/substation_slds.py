@@ -4,7 +4,7 @@ import streamlit as st
 from streamlit_image_coordinates import streamlit_image_coordinates
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BLOCK_DIAGRAM_PATH = REPO_ROOT / "Block diagram of NITW PDS"
+DEFAULT_BLOCK_DIAGRAM_PATH = REPO_ROOT / "Block diagram of NITW PDS.png"
 
 # Normalized (x_min, y_min, x_max, y_max) boxes for each substation block (0.0 to 1.0)
 SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
