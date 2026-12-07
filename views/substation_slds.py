@@ -51,9 +51,11 @@ SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
 
 
 @st.cache_data
-def _load_image(image_path_str: str) -> Image.Image:
+def _load_resized_image(image_path_str: str, max_dim: int = 1800) -> Image.Image:
     with Image.open(image_path_str) as img:
-        return img.convert("RGB").copy()
+        rgb = img.convert("RGB")
+        rgb.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        return rgb.copy()
 
 
 def _match_substation(nx: float, ny: float) -> str | None:
@@ -74,7 +76,7 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
     if "selected_sld_substation" not in st.session_state:
         st.session_state.selected_sld_substation = "Substation 1"
 
-    bg_image = _load_image(str(pds_file))
+    bg_image = _load_resized_image(str(pds_file), max_dim=1800)
 
     st.caption("Click any substation block on the NITW Power Distribution System diagram to open its SLD.")
     click_data = streamlit_image_coordinates(
@@ -125,36 +127,8 @@ def render_substation_slds(pds_path: str | Path = DEFAULT_PDS_PATH) -> None:
         st.warning(f"SLD image not found at `{sld_path}`.")
         return
 
-    sld_image = _load_image(str(sld_path))
-    tab_inspector, tab_full_view = st.tabs(["SLD Inspector", "Full-Tab View"])
-
-    with tab_inspector:
-        crop_region = st.selectbox(
-            "View Region",
-            options=[
-                "Full Sheet",
-                "Top Half (HT / Transformers)",
-                "Bottom Half (LT / Feeders)",
-                "Right Side (Legend & Title)",
-            ],
-        )
-        w, h = sld_image.size
-        boxes = {
-            "Full Sheet": (0, 0, w, h),
-            "Top Half (HT / Transformers)": (0, 0, int(w * 0.8), int(h * 0.55)),
-            "Bottom Half (LT / Feeders)": (0, int(h * 0.45), int(w * 0.85), h),
-            "Right Side (Legend & Title)": (int(w * 0.72), 0, w, h),
-        }
-        cropped = sld_image.crop(boxes[crop_region])
-        st.image(
-            cropped,
-            caption=f"{selected_sub} — {crop_region} ({info['voltage']})",
-            width="stretch",
-        )
-
-    with tab_full_view:
-        st.image(
-            sld_image,
-            caption=f"{selected_sub} — Full High-Resolution Sheet ({info['voltage']})",
-            width="stretch",
-        )
+    st.image(
+        str(sld_path),
+        caption=f"{selected_sub} — Single-Line Diagram ({info['voltage']})",
+        width="stretch",
+    )
