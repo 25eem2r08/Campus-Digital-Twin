@@ -5,6 +5,7 @@ from streamlit_image_coordinates import streamlit_image_coordinates
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BLOCK_DIAGRAM_PATH = REPO_ROOT / "Block diagram of NITW PDS.png"
+ORIGINAL_PDS_PATH = REPO_ROOT / "PDS.jpg"
 
 # Normalized (x_min, y_min, x_max, y_max) boxes for each substation block (0.0 to 1.0)
 SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
@@ -79,10 +80,21 @@ def render_substation_slds(diagram_path: str | Path = DEFAULT_BLOCK_DIAGRAM_PATH
     if "selected_sld_substation" not in st.session_state:
         st.session_state.selected_sld_substation = "Substation 1"
 
-    # Resize to 900px width so the entire block diagram fits on screen without horizontal scroll
     bg_image = _load_resized_image(str(diagram_file), max_width=900)
 
-    st.caption("Click any substation block on the TGNPDCL 11KV distribution diagram to display its SLD.")
+    cap_col, dl_col = st.columns([3, 1])
+    with cap_col:
+        st.caption("Click any substation block on the TGNPDCL 11KV distribution diagram to display its SLD.")
+    with dl_col:
+        if ORIGINAL_PDS_PATH.exists():
+            st.download_button(
+                label=f"Download {ORIGINAL_PDS_PATH.name}",
+                data=ORIGINAL_PDS_PATH.read_bytes(),
+                file_name=ORIGINAL_PDS_PATH.name,
+                mime="image/jpeg",
+                width="stretch",
+            )
+
     click_data = streamlit_image_coordinates(
         bg_image,
         key="tgnpdcl_block_diagram_click",
