@@ -4,17 +4,27 @@ import streamlit as st
 from streamlit_image_coordinates import streamlit_image_coordinates
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BLOCK_DIAGRAM_PATH = REPO_ROOT / "Block diagram of NITW PDS.png"
+
+
+def _resolve_schematic_path() -> Path:
+    png_path = REPO_ROOT / "NITW Distribution Network.png"
+    jpg_path = REPO_ROOT / "NITW Distribution Network.jpg"
+    if png_path.exists():
+        return png_path
+    return jpg_path
+
+
+DEFAULT_SCHEMATIC_PATH = _resolve_schematic_path()
 ORIGINAL_PDS_PATH = REPO_ROOT / "PDS.jpg"
 
-# Normalized (x_min, y_min, x_max, y_max) boxes for each substation block (0.0 to 1.0)
+# Normalized (x_min, y_min, x_max, y_max) boxes for each substation block on NITW Distribution Network (0.0 to 1.0)
 SUBSTATION_BOXES: dict[str, tuple[float, float, float, float]] = {
-    "Substation 6": (0.030, 0.310, 0.165, 0.525),
-    "Substation 5": (0.265, 0.315, 0.395, 0.525),
-    "Substation 3": (0.490, 0.315, 0.625, 0.525),
-    "Substation 2": (0.715, 0.315, 0.850, 0.525),
-    "Substation 1": (0.315, 0.715, 0.450, 0.925),
-    "Substation 4": (0.575, 0.715, 0.710, 0.925),
+    "Substation 6": (0.045, 0.255, 0.195, 0.320),
+    "Substation 5": (0.280, 0.255, 0.430, 0.320),
+    "Substation 3": (0.515, 0.255, 0.665, 0.320),
+    "Substation 2": (0.765, 0.255, 0.915, 0.320),
+    "Substation 1": (0.195, 0.610, 0.345, 0.675),
+    "Substation 4": (0.665, 0.610, 0.815, 0.675),
 }
 
 SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
@@ -52,7 +62,7 @@ SUBSTATION_SLDS: dict[str, dict[str, str | Path]] = {
 
 
 @st.cache_data
-def _load_resized_image(image_path_str: str, max_width: int = 900) -> Image.Image:
+def _load_resized_image(image_path_str: str, max_width: int = 950) -> Image.Image:
     with Image.open(image_path_str) as img:
         rgb = img.convert("RGB")
         w, h = rgb.size
@@ -69,22 +79,22 @@ def _match_substation(nx: float, ny: float) -> str | None:
     return None
 
 
-def render_substation_slds(diagram_path: str | Path = DEFAULT_BLOCK_DIAGRAM_PATH) -> None:
+def render_substation_slds(schematic_path: str | Path = DEFAULT_SCHEMATIC_PATH) -> None:
     st.header("Power Distribution System & Substation SLDs")
 
-    diagram_file = Path(diagram_path)
+    diagram_file = Path(schematic_path)
     if not diagram_file.exists():
-        st.error(f"Block diagram image not found at: {diagram_file}")
+        st.error(f"Schematic image not found at: {diagram_file}")
         return
 
     if "selected_sld_substation" not in st.session_state:
         st.session_state.selected_sld_substation = "Substation 1"
 
-    bg_image = _load_resized_image(str(diagram_file), max_width=900)
+    bg_image = _load_resized_image(str(diagram_file), max_width=950)
 
     cap_col, dl_col = st.columns([3, 1])
     with cap_col:
-        st.caption("Click any substation block on the TGNPDCL 11KV distribution diagram to display its SLD.")
+        st.caption("Click any substation block on the NITW Power Distribution schematic to display its SLD.")
     with dl_col:
         if ORIGINAL_PDS_PATH.exists():
             st.download_button(
@@ -97,7 +107,7 @@ def render_substation_slds(diagram_path: str | Path = DEFAULT_BLOCK_DIAGRAM_PATH
 
     click_data = streamlit_image_coordinates(
         bg_image,
-        key="tgnpdcl_block_diagram_click",
+        key="nitw_pds_schematic_click",
     )
 
     if click_data and click_data.get("width") and click_data.get("height"):
@@ -108,7 +118,7 @@ def render_substation_slds(diagram_path: str | Path = DEFAULT_BLOCK_DIAGRAM_PATH
             st.session_state.selected_sld_substation = matched
         else:
             st.info(
-                f"Clicked outside a substation block (x={nx:.2f}, y={ny:.2f}). "
+                f"Clicked outside a substation box (x={nx:.2f}, y={ny:.2f}). "
                 "Click inside Substation-1 through Substation-6 or select one below."
             )
 
